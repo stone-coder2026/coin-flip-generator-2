@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Letter Generator | Free Online Tool</title>
+    <meta name="description" content="Free random letter generator, generate uppercase or lowercase letters instantly. Perfect for games, education, and passwords, no sign up required.">
+    <meta name="keywords" content="random letter generator, free letter picker, alphabet generator">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 百度统计代码 -->
+    <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?3eb2f47bfe511c9ea3725aeae8538e21";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-lg max-w-sm w-full text-center">
+        <h1 class="text-2xl font-bold mb-6">Random Letter Generator</h1>
+        <div class="flex gap-4 justify-center mb-6">
+            <label class="flex items-center gap-2">
+                <input type="radio" name="case" value="upper" checked class="w-4 h-4"> Uppercase
+            </label>
+            <label class="flex items-center gap-2">
+                <input type="radio" name="case" value="lower" class="w-4 h-4"> Lowercase
+            </label>
+        </div>
+        <div id="result" class="text-6xl font-bold mb-6">-</div>
+        <button onclick="generateLetter()" class="bg-blue-500 text-white px-8 py-3 rounded-full hover:bg-blue-600">Generate Letter</button>
+    </div>
+    <script>
+        function generateLetter(){
+            const isUpper = document.querySelector('input[name="case"]:checked').value === "upper";
+            const letters = isUpper ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "abcdefghijklmnopqrstuvwxyz";
+            const result = letters[Math.floor(Math.random() * letters.length)];
+            document.getElementById("result").innerText = result;
+        }
+    </script>
+</body>
+</html>
